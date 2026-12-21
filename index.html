@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#174d35">
+  <meta name="description" content="Zed Farmers Store connects Zambian farmers with livestock & crop health guidance, weather planting updates, veterinary support, agro-dealers, equipment & machinery sales, delivery, and offline POS.">
+  <title>Zed Farmers Store | Better farming starts here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #174d35;
+      --forest-dark: #0f3625;
+      --lime: #b8f24d;
+      --lime-hover: #a5df3a;
+      --cream: #f6f8f4;
+      --surface: #ffffff;
+      --ink: #122119;
+      --muted: #5a6d62;
+      --border: #dce4de;
+      --danger: #b42318;
+      --warn: #b54708;
+      --shadow: 0 14px 40px rgba(15, 54, 37, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', 'Manrope', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    img { max-width: 100%; display: block; }
+    [hidden] { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 4vw;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.02em; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--forest); color: var(--lime);
+      display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    }
+    .brand b { display: block; font-size: 14px; line-height: 1.1; color: var(--forest-dark); }
+    .brand small { display: block; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
+    .topbar nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .topbar nav a:hover { color: var(--forest); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .menu-btn { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid transparent; border-radius: 12px;
+      padding: 10px 16px; font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: all .18s ease;
+    }
+    .btn-primary { background: var(--forest); color: #fff; }
+    .btn-primary:hover { background: var(--forest-dark); }
+    .btn-lime { background: var(--lime); color: var(--forest-dark); }
+    .btn-lime:hover { background: var(--lime-hover); }
+    .btn-dark { background: #122119; color: #fff; }
+    .btn-dark:hover { background: #000; }
+    .btn-light { background: #eef3ef; color: var(--forest-dark); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--forest); color: var(--forest); }
+
+    /* Sections */
+    .section { padding: 64px 4vw; max-width: 1320px; margin: 0 auto; }
+    .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+    .section-heading p { max-width: 500px; color: var(--muted); margin: 0; font-size: 14px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--forest);
+      margin-bottom: 8px;
+    }
+    .eyebrow.light { color: var(--lime); }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; display: inline-block; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.05; margin: 0 0 14px; color: var(--forest-dark); letter-spacing: -0.03em; }
+    h1 em { color: var(--forest); font-style: normal; }
+    h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.1; margin: 0; color: var(--forest-dark); letter-spacing: -0.02em; }
+    h3 { margin: 4px 0 8px; font-size: 1.1rem; }
+    .step-label { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted); }
+    .ai-pill { background: #e8f5e9; color: var(--forest); font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .fine-print { font-size: 11px; color: var(--muted); margin: 12px 0 0; }
+    .notice { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #e8f5e9; color: var(--forest-dark); font-size: 13px; font-weight: 600; }
+
+    /* Hero */
+    .hero {
+      max-width: 1320px; margin: 0 auto; padding: 48px 4vw 32px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+    }
+    .hero-copy p { font-size: 16px; color: var(--muted); max-width: 520px; margin: 0 0 22px; }
+    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .text-link { font-weight: 700; color: var(--forest-dark); }
+    .hero-proof { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+    .avatar-stack { display: flex; }
+    .avatar-stack span {
+      width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid var(--cream);
+      display: grid; place-items: center; margin-right: -8px; font-size: 16px; box-shadow: var(--shadow);
+    }
+    .hero-visual { position: relative; min-height: 360px; border-radius: 26px; background: linear-gradient(135deg, #174d35, #0f3625 60%, #1f6b47); padding: 24px; color: #fff; overflow: hidden; box-shadow: var(--shadow); }
+    .hero-image { position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(184,242,77,0.28), transparent 45%), radial-gradient(circle at 15% 85%, rgba(255,255,255,0.12), transparent 50%); }
+    .floating-card {
+      position: relative; z-index: 2; background: rgba(255,255,255,0.96); color: var(--ink);
+      border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18); max-width: 300px; margin-bottom: 14px;
+    }
+    .scan-float { margin-top: 24px; }
+    .market-float { margin-left: auto; }
+    .float-icon, .market-icon {
+      width: 38px; height: 38px; border-radius: 12px; background: var(--forest); color: var(--lime);
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .floating-card small { display: block; color: var(--muted); font-size: 12px; }
+    .hero-stamp {
+      position: absolute; bottom: 20px; left: 24px; width: 92px; height: 92px; border-radius: 50%;
+      background: var(--lime); color: var(--forest-dark); font-weight: 800; font-size: 11px;
+      display: grid; place-items: center; text-align: center; line-height: 1.15;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      max-width: 1320px; margin: 0 auto; padding: 16px 4vw;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .trust-strip > div {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600;
+    }
+    .trust-strip b { color: var(--forest); background: #eaf3ec; padding: 4px 8px; border-radius: 8px; font-size: 11px; }
+
+    /* Grids & Cards */
+    .health-grid, .crop-grid, .support-grid, .pos-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start;
+    }
+    .scanner-card, .results-card, .location-card, .contact-card, .pos-card, .crop-dealer-finder, .provider-finder {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .scanner-top, .results-head, .contact-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .upload-zone {
+      border: 2px dashed #b8cabd; border-radius: 16px; padding: 24px 16px;
+      text-align: center; background: #f8fbf9; margin-bottom: 16px; cursor: pointer;
+    }
+    .upload-zone img { max-height: 220px; margin: 0 auto; border-radius: 12px; }
+    .upload-content { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .camera-symbol { font-size: 28px; color: var(--forest); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: var(--forest-dark); }
+    input, select, textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 12px; background: #fff; color: var(--ink); font-size: 13px;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(23,77,53,0.2); border-color: var(--forest); }
+    .scan-submit { width: 100%; margin-top: 14px; padding: 12px; }
+    .result-empty { text-align: center; padding: 28px 12px; color: var(--muted); }
+    .result-orbit {
+      width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 12px;
+      background: #eaf3ec; color: var(--forest); display: grid; place-items: center; font-size: 24px;
+    }
+    .report-list { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; font-size: 13px; color: var(--forest-dark); font-weight: 600; }
+    .report-status { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; background: #eef3ef; color: var(--forest-dark); }
+    .result-footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+    .crop-dealer-finder, .provider-finder { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .vet-results { width: 100%; margin-top: 10px; display: grid; gap: 10px; }
+
+    /* Weather */
+    .weather-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
+    .weather-day {
+      background: #f8fbf9; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; text-align: center; font-size: 12px;
+    }
+    .weather-day b { display: block; color: var(--forest-dark); margin-bottom: 4px; }
+    .weather-day .w-icon { font-size: 22px; margin: 4px 0; }
+
+    /* Marketplace & Networks */
+    .market-tools, .network-tools, .guide-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+    .search-box { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 0 12px; }
+    .search-box input { border: 0; padding: 10px 4px; }
+    .product-grid, .farmer-grid, .guide-grid, .specialist-feed {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px;
+    }
+    .product-card, .farmer-card, .guide-card, .post-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 20px rgba(15,54,37,0.04);
+    }
+    .product-card .p-img {
+      height: 130px; border-radius: 12px; background: #eaf3ec; display: grid; place-items: center;
+      font-size: 38px; overflow: hidden;
+    }
+    .product-card .p-img img { width: 100%; height: 100%; object-fit: cover; }
+    .price-tag { font-size: 18px; font-weight: 800; color: var(--forest-dark); }
+    .badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #e8f5e9; color: var(--forest); width: fit-content; }
+    .badge-promo { background: #fef3c7; color: #92400e; }
+
+    /* Banners */
+    .dealer-banner, .rural-band {
+      max-width: 1320px; margin: 24px auto; padding: 48px 4vw; border-radius: 26px;
+      background: linear-gradient(135deg, var(--forest-dark), var(--forest)); color: #fff;
+      display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 32px; align-items: center;
+    }
+    .dealer-banner h2, .rural-band h2 { color: #fff; }
+    .dealer-circle { width: 120px; height: 120px; border-radius: 50%; background: rgba(184,242,77,0.16); display: grid; place-items: center; font-size: 54px; margin-bottom: 10px; }
+    .dealer-benefits, .rural-icons { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 22px; font-size: 13px; font-weight: 600; color: var(--lime); }
+
+    /* Dealer POS */
+    .dealer-app-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+    .dealer-app-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .pos-inline { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin: 10px 0; }
+    .pos-cart, .queue-list { background: #f8fbf9; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 13px; margin: 10px 0; max-height: 220px; overflow-y: auto; }
+    .pos-total { font-size: 18px; display: flex; justify-content: space-between; margin: 12px 0; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 12px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(10, 26, 18, 0.6);
+      display: grid; place-items: center; padding: 16px; backdrop-filter: blur(4px);
+    }
+    .modal {
+      position: relative; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: 22px; padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+      border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 20px; cursor: pointer;
+    }
+    .switch-auth { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .switch-auth button { background: none; border: 0; color: var(--forest); font-weight: 700; cursor: pointer; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 4vw; background: #fff;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; color: var(--muted);
+    }
+    footer a { margin-right: 14px; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero, .health-grid, .crop-grid, .support-grid, .pos-grid, .dealer-banner {
+        grid-template-columns: 1fr;
+      }
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .weather-grid { grid-template-columns: repeat(2, 1fr); }
+      .topbar nav { display: none; }
+      .topbar nav.open {
+        display: flex; position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; align-items: flex-start; background: #fff; padding: 16px 4vw; border-bottom: 1px solid var(--border);
+      }
+      .menu-btn { display: inline-flex; }
+    }
+    @media print {
+      header, .hero, .trust-strip, footer, .modal-close, button { display: none !important; }
+      body { background: #fff; }
+      .modal-backdrop { position: static; background: none; padding: 0; }
+      .modal { box-shadow: none; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="brand-mark">ZF</span>
+    <span><b>ZED FARMERS</b><small>STORE · ZAMBIA</small></span>
+  </a>
+  <nav id="mainNav">
+    <a href="#health">Animal health</a>
+    <a href="#crops">Crop scanner</a>
+    <a href="#weather">Weather</a>
+    <a href="#market">Marketplace</a>
+    <a href="#agrochem-marketing">Deals &amp; Machinery</a>
+    <a href="#project-assistant">Project Assistant</a>
+    <a href="#reports-window">Reports</a>
+    <a href="#farmers">Find farmers</a>
+    <a href="#support">Find a vet</a>
+    <a href="#dealer-app" id="dealerAppNav" hidden>Dealer POS</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="btn btn-light" id="loginBtn" type="button">Log in</button>
+    <button class="btn btn-primary" id="registerBtn" type="button">Join free</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main id="home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span> MADE FOR FARMERS, BUILT FOR ZAMBIA</div>
+      <h1>Healthy livestock.<br><em>Stronger harvests.</em></h1>
+      <p>One complete platform to scan livestock and crop health, check weather planting guides, find trusted veterinary support, order inputs &amp; heavy machinery with delivery, and run an offline agro-dealer POS.</p>
+      <div class="hero-actions">
+        <a class="btn btn-lime" href="#health">Scan animal health <span>↗</span></a>
+        <a class="text-link" href="#market">Explore farm supplies <span>→</span></a>
+      </div>
+      <div class="hero-proof">
+        <div class="avatar-stack"><span>🐄</span><span>🐐</span><span>🐓</span><span>🌱</span></div>
+        <span>Built for rural villages, modern villages &amp; urban farmers</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image"></div>
+      <div class="floating-card scan-float">
+        <span class="float-icon">✳</span>
+        <div><b>AI health &amp; crop check</b><small>Photo-based Zambian guidance</small></div>
+      </div>
+      <div class="floating-card market-float">
+        <span class="market-icon">🚚</span>
+        <div><b>Inputs, Delivery &amp; MoMo</b><small>MTN, Airtel, Zamtel &amp; Pickup</small></div>
+      </div>
+      <div class="hero-stamp">GROW<br>TOGETHER</div>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <section class="trust-strip">
+    <div><b>01</b><span>AI livestock &amp; crop scanner</span></div>
+    <div><b>02</b><span>Local agro-dealer network</span></div>
+    <div><b>03</b><span>Veterinary &amp; weather guides</span></div>
+    <div><b>04</b><span>Delivery, MoMo &amp; Offline POS</span></div>
+  </section>
+
+  <!-- Animal Health Scanner -->
+  <section class="section" id="health">
+    <div class="section-heading">
+      <div><div class="eyebrow">ANIMAL HEALTH HUB</div><h2>Something not right<br>with your animals?</h2></div>
+      <p>Take a clear photo, describe what you have noticed, and get Gemini AI-assisted guidance tailored to Zambia. Always confirm suspected diseases with a licensed veterinary officer.</p>
+    </div>
+    <div class="health-grid">
+      <div class="scanner-card">
+        <div class="scanner-top">
+          <div><span class="step-label">01 / CHECK AN ANIMAL</span><h3>Start a health scan</h3></div>
+          <span class="ai-pill">✦ Gemini AI</span>
+        </div>
+        <div class="upload-zone" id="dropZone">
+          <input type="file" id="animalImage" accept="image/*" capture="environment" hidden>
+          <div class="upload-content" id="uploadContent">
+            <div class="camera-symbol">📷</div>
+            <b>Take a photo or upload an image</b>
+            <span class="muted">Use your camera in good light. Show the affected area clearly.</span>
+            <button class="btn btn-dark" id="chooseImage" type="button">Open camera / choose photo</button>
+            <small class="muted">JPG, PNG or WEBP · Max 8 MB</small>
+          </div>
+          <img id="imagePreview" alt="Selected livestock photo" hidden>
+        </div>
+        <div class="form-grid">
+          <label>Animal type
+            <select id="animalType">
+              <option value="">Choose livestock</option>
+              <option>Cattle</option><option>Goat</option><option>Sheep</option><option>Pig</option>
+              <option>Chicken</option><option>Duck</option><option>Turkey</option><option>Rabbit</option><option>Other livestock</option>
+            </select>
+          </label>
+          <label>Your district / village<input id="farmLocation" placeholder="e.g. Mumbwa, Central"></label>
+          <label class="full">Observed symptoms<textarea id="symptoms" rows="3" placeholder="e.g. Not eating, coughing, swollen leg, diarrhoea, skin lumps..."></textarea></label>
+        </div>
+        <button class="btn btn-primary scan-submit" id="analyseBtn" type="button">✦ Analyse with Gemini AI <span>→</span></button>
+        <p class="fine-print">AI guidance is not a veterinary diagnosis. Isolate sick animals and call a vet for severe illness or sudden deaths.</p>
+      </div>
+      <div class="results-card">
+        <div class="results-head"><span class="step-label">02 / HEALTH REPORT</span><span class="report-status" id="reportStatus">WAITING FOR PHOTO</span></div>
+        <div id="resultEmpty" class="result-empty">
+          <div class="result-orbit">✳</div>
+          <h3>Your report will appear here</h3>
+          <p>Upload an animal photo and symptoms to receive possible causes, immediate care steps, and nearby agro-dealer recommendations.</p>
+          <div class="report-list"><span>✓ Visible symptom observations</span><span>✓ Zambian livestock disease checks</span><span>✓ Immediate care &amp; biosecurity steps</span></div>
+        </div>
+        <div id="resultContent" hidden></div>
+        <div class="result-footer"><span>Powered by Gemini vision</span><span>Animal health · Zambia</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Crop Scanner -->
+  <section class="section" id="crops">
+    <div class="section-heading">
+      <div><div class="eyebrow">CROP HEALTH &amp; PLANT DOCTOR</div><h2>Spot crop problems<br>before they spread.</h2></div>
+      <p>Photograph an affected leaf, stem, fruit, or whole plant to identify possible pests, diseases, or nutrient deficiencies and locate nearby agro-dealers with matching treatments.</p>
+    </div>
+    <div class="crop-grid">
+      <div class="scanner-card">
+        <div class="scanner-top">
+          <div><span class="step-label">01 / CHECK A CROP</span><h3>Start a crop scan</h3></div>
+          <span class="ai-pill">✦ Gemini AI</span>
+        </div>
+        <div class="upload-zone" id="cropDropZone">
+          <input type="file" id="cropImage" accept="image/*" capture="environment" hidden>
+          <div class="upload-content" id="cropUploadContent">
+            <div class="camera-symbol">🌿</div>
+            <b>Capture a crop or upload a photo</b>
+            <span class="muted">Show both sides of an affected leaf where possible.</span>
+            <button class="btn btn-dark" id="chooseCropImage" type="button">Open camera / choose photo</button>
+          </div>
+          <img id="cropImagePreview" alt="Selected crop photo" hidden>
+        </div>
+        <div class="form-grid">
+          <label>Crop type
+            <select id="cropType">
+              <option value="">Choose crop</option>
+              <option>Maize</option><option>Soybean</option><option>Groundnuts</option><option>Tomato</option>
+              <option>Potato</option><option>Onion</option><option>Cabbage</option><option>Cassava</option><option>Other crop</option>
+            </select>
+          </label>
+          <label>Farm district / location<input id="cropLocation" placeholder="e.g. Mumbwa, Central"></label>
+          <label class="full">What have you noticed?<textarea id="cropSymptoms" rows="3" placeholder="e.g. Yellow spots, curling leaves, holes, wilting, mould..."></textarea></label>
+        </div>
+        <button class="btn btn-primary scan-submit" id="analyseCropBtn" type="button">✦ Analyse crop with Gemini AI <span>→</span></button>
+      </div>
+      <div class="results-card">
+        <div class="results-head"><span class="step-label">02 / CROP HEALTH REPORT</span><span class="report-status" id="cropReportStatus">WAITING FOR PHOTO</span></div>
+        <div id="cropResultEmpty" class="result-empty">
+          <div class="result-orbit">🌱</div>
+          <h3>Your crop report will appear here</h3>
+          <p>Receive possible pest, disease, or nutrient causes plus safe immediate actions and treatment categories to discuss with an agro-chemist.</p>
+        </div>
+        <div id="cropResultContent" hidden></div>
+        <div class="result-footer"><span>Powered by Gemini vision</span><span>Crop guidance · Zambia</span></div>
+      </div>
+    </div>
+    <div class="crop-dealer-finder">
+      <div><span class="step-label">03 / FIND MATCHING INPUTS</span><h3>Find nearby crop-treatment dealers</h3><p class="muted" style="margin:4px 0 0;">Locate agro-input shops near you stocking fungicides, pesticides, and fertilizers.</p></div>
+      <button class="btn btn-primary" id="findCropDealersBtn" type="button">Find nearby dealers →</button>
+      <div id="cropDealerResults" class="vet-results"></div>
+    </div>
+  </section>
+
+  <!-- Weather & Planting Focus -->
+  <section class="section" id="weather">
+    <div class="section-heading">
+      <div><div class="eyebrow">WEATHER &amp; PLANTING FOCUS</div><h2>Updated weather for<br>Zambian planting.</h2></div>
+      <p>Choose your district to view a 5-day outlook, soil moisture guidance, and recommended planting and crop focus updates.</p>
+    </div>
+    <div class="scanner-card">
+      <div class="scanner-top" style="flex-wrap:wrap;">
+        <div>
+          <span class="step-label">DISTRICT OUTLOOK</span>
+          <h3 id="weatherTitle">Mumbwa, Central Province</h3>
+        </div>
+        <select id="weatherDistrict" style="width:auto;min-width:180px;">
+          <option value="Mumbwa">Mumbwa</option>
+          <option value="Lusaka">Lusaka</option>
+          <option value="Kabwe">Kabwe</option>
+          <option value="Choma">Choma</option>
+          <option value="Kitwe">Kitwe</option>
+          <option value="Chipata">Chipata</option>
+          <option value="Kasama">Kasama</option>
+        </select>
+      </div>
+      <div id="weatherCurrent" class="trust-strip" style="padding:0;margin:0 0 12px;"></div>
+      <div id="weatherForecast" class="weather-grid"></div>
+      <div id="weatherAdvice" class="notice" style="margin-top:16px;"></div>
+    </div>
+  </section>
+
+  <!-- Marketplace -->
+  <section class="section" id="market">
+    <div class="section-heading">
+      <div><div class="eyebrow">THE FARMERS' MARKET</div><h2>Everything your farm<br>needs, in one place.</h2></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-outline" id="quoteBtn" type="button">My Quote / Checkout (<span id="cartCount">0</span>)</button>
+        <button class="btn btn-light" id="stockBtn" type="button">+ Dealer Stock</button>
+      </div>
+    </div>
+    <div class="market-tools">
+      <div class="search-box"><span>⌕</span><input id="productSearch" placeholder="Search animal feed, vaccines, seeds, equipment..."></div>
+      <select id="categoryFilter" style="width:auto;min-width:170px;">
+        <option value="all">All categories</option>
+        <option>Animal feed</option>
+        <option>Animal health</option>
+        <option>Farm inputs</option>
+        <option>Seeds &amp; crop care</option>
+        <option>Farm equipment</option>
+        <option>Heavy machinery</option>
+      </select>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Agrochemical & Equipment Marketing Store -->
+  <section class="section" id="agrochem-marketing">
+    <div class="section-heading">
+      <div><div class="eyebrow">ONLINE MARKETING WINDOW</div><h2>Agrochemicals, equipment<br>&amp; machinery deals.</h2></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <select id="agrochemFilter" style="width:auto;min-width:190px;">
+          <option value="all">All deals &amp; stock</option>
+          <option>Herbicide</option>
+          <option>Fungicide</option>
+          <option>Insecticide</option>
+          <option>Acaricide / Dip</option>
+          <option>Heavy Machinery</option>
+          <option>Farm Equipment</option>
+          <option>Irrigation &amp; Pumps</option>
+        </select>
+        <button class="btn btn-primary" id="openAdminStockBtn" type="button">Admin Stock Updater</button>
+      </div>
+    </div>
+    <div class="product-grid" id="agrochemGrid"></div>
+  </section>
+
+  <!-- Farmers Project Assistant -->
+  <section class="section" id="project-assistant">
+    <div class="section-heading">
+      <div><div class="eyebrow">FARMERS PROJECT ASSISTANT</div><h2>Plan your next farming<br>project with confidence.</h2></div>
+      <p>Select a farming enterprise and scale to generate an indicative ZMW budget, timeline, and key inputs roadmap tailored to Zambia.</p>
+    </div>
+    <div class="health-grid">
+      <div class="scanner-card">
+        <div class="form-grid">
+          <label>Project type
+            <select id="projType">
+              <option value="broilers">Broiler Poultry (100+ birds)</option>
+              <option value="maize">Maize Production (1+ Ha)</option>
+              <option value="goats">Goat Farming (10+ goats)</option>
+              <option value="pigs">Pig Farming (5+ pigs)</option>
+              <option value="tomatoes">Tomato Horticulture</option>
+            </select>
+          </label>
+          <label>Scale / quantity<input id="projScale" type="number" min="1" value="100"></label>
+          <label class="full">Location / district<input id="projLocation" placeholder="e.g. Mumbwa"></label>
+        </div>
+        <button class="btn btn-primary scan-submit" id="generateProjectBtn" type="button">Generate Project Plan →</button>
+      </div>
+      <div class="results-card" id="projectOutput">
+        <div class="result-empty"><div class="result-orbit">📋</div><h3>Your project guide will appear here</h3><p>Pick a project and click Generate Project Plan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sales, Transactions & Admin Expenses Reports -->
+  <section class="section" id="reports-window">
+    <div class="section-heading">
+      <div><div class="eyebrow">FINANCE &amp; ACCOUNTING HUB</div><h2>Sales, transactions &amp;<br>admin expenses report.</h2></div>
+      <p>Track POS sales, online orders, mobile money payments (MTN, Airtel, Zamtel), delivery fees, and admin expenses with printable receipts.</p>
+    </div>
+    <div class="trust-strip" style="padding:0;margin:0 0 24px;">
+      <div style="flex-direction:column;align-items:flex-start;"><small class="muted">POS Sales</small><b id="rptPosTotal" style="font-size:1.35rem;background:none;padding:0;color:var(--forest-dark);">K0.00</b></div>
+      <div style="flex-direction:column;align-items:flex-start;"><small class="muted">Online Sales</small><b id="rptOnlineTotal" style="font-size:1.35rem;background:none;padding:0;color:var(--forest-dark);">K0.00</b></div>
+      <div style="flex-direction:column;align-items:flex-start;"><small class="muted">Admin Expenses</small><b id="rptExpenseTotal" style="font-size:1.35rem;background:none;padding:0;color:var(--danger);">K0.00</b></div>
+      <div style="flex-direction:column;align-items:flex-start;"><small class="muted">Net Profit</small><b id="rptNetTotal" style="font-size:1.35rem;background:none;padding:0;color:var(--forest);">K0.00</b></div>
+    </div>
+    <div class="health-grid" style="grid-template-columns:1.45fr 0.55fr;">
+      <div class="scanner-card">
+        <div class="scanner-top" style="flex-wrap:wrap;">
+          <div><span class="step-label">01 / TRANSACTION LEDGER</span><h3>POS, Online &amp; Expense Records</h3></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="rptFilterChannel" style="width:auto;min-width:140px;">
+              <option value="all">All records</option><option value="POS">POS Sales</option><option value="Online">Online Sales</option><option value="Expense">Admin Expenses</option>
+            </select>
+            <button class="btn btn-outline" type="button" id="printReportBtn">🖨 Print Report</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ref</th><th>Type</th><th>Description / Party</th><th>Method</th><th style="text-align:right;">Amount</th><th style="text-align:right;">Receipt</th></tr></thead>
+            <tbody id="rptTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="results-card">
+        <div class="results-head"><span class="step-label">02 / LOG EXPENSE</span><span class="ai-pill">Admin</span></div>
+        <form id="adminExpenseForm" style="display:flex;flex-direction:column;gap:10px;">
+          <label>Category<select id="expCategory"><option>Rent &amp; Utilities</option><option>Transport &amp; Fuel</option><option>Staff Wages</option><option>Stock Purchase</option><option>Marketing &amp; Data</option></select></label>
+          <label>Description<input id="expDesc" required placeholder="e.g. Shop electricity token"></label>
+          <label>Payment method<select id="expMethod"><option>MTN Mobile Money</option><option>Airtel Money</option><option>Zamtel Kwacha</option><option>Cash</option><option>Bank Transfer</option></select></label>
+          <label>Amount (ZMW)<input id="expAmount" type="number" min="1" step="0.01" required placeholder="0.00"></label>
+          <button class="btn btn-dark" type="submit">+ Record Admin Expense</button>
+        </form>
+        <div id="expNotice" class="notice" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Farmer Network -->
+  <section class="section" id="farmers">
+    <div class="section-heading">
+      <div><div class="eyebrow">ZAMBIA FARMER NETWORK</div><h2>Find farmers.<br>Connect and trade.</h2></div>
+      <p>Discover farmers across Zambia's 10 provinces, see what they grow or supply, and connect directly.</p>
+    </div>
+    <div class="network-tools">
+      <input id="farmerSearch" placeholder="Search by name, crop, livestock or district..." style="flex:1;min-width:220px;">
+      <select id="farmerProvince" style="width:auto;min-width:160px;">
+        <option value="">All provinces</option><option>Central</option><option>Copperbelt</option><option>Eastern</option><option>Luapula</option><option>Lusaka</option><option>Muchinga</option><option>Northern</option><option>North-Western</option><option>Southern</option><option>Western</option>
+      </select>
+      <button class="btn btn-primary" id="searchFarmersBtn" type="button">Search farmers</button>
+    </div>
+    <div id="farmerResults" class="farmer-grid"></div>
+  </section>
+
+  <!-- Dealer Banner -->
+  <section class="dealer-banner" id="dealers">
+    <div><div class="dealer-circle">🌾</div><small style="letter-spacing:0.1em;color:var(--lime);font-weight:700;">LOCAL BUSINESS GROWING TOGETHER</small></div>
+    <div>
+      <div class="eyebrow light">FOR AGRO-DEALERS &amp; SUPPLIERS</div>
+      <h2>Put your products<br>in front of farmers.</h2>
+      <p>Create your dealer profile, update stock with photos, accept MTN/Airtel/Zamtel payments, and use the offline-ready POS.</p>
+      <div class="dealer-benefits"><span>✓ Product listings &amp; pricing</span><span>✓ Offline POS &amp; Receipts</span><span>✓ Quote &amp; delivery orders</span></div>
+      <button class="btn btn-lime" id="dealerJoinBtn" type="button">Register as agro-dealer →</button>
+    </div>
+  </section>
+
+  <!-- Support / Find a Vet -->
+  <section class="section" id="support">
+    <div class="section-heading">
+      <div><div class="eyebrow">LOCAL HELP, WHEN IT MATTERS</div><h2>Find veterinary<br>support near you.</h2></div>
+      <p>Share your location to find nearby veterinary services or send a help request to an animal health specialist.</p>
+    </div>
+    <div class="support-grid">
+      <div class="location-card">
+        <h3>Find nearby veterinary services</h3>
+        <p class="muted">Use your location or select a district to view available veterinary officers.</p>
+        <button class="btn btn-primary" id="findVetBtn" type="button">Use my location →</button>
+        <div id="vetResults" class="vet-results"><span class="muted">Nearby veterinary officers will appear here.</span></div>
+      </div>
+      <div class="contact-card">
+        <h3>Request expert assistance</h3>
+        <form id="helpForm" style="display:flex;flex-direction:column;gap:10px;">
+          <label>Your name<input id="helpName" required placeholder="Full name"></label>
+          <label>Phone number<input id="helpPhone" required placeholder="e.g. 097..."></label>
+          <label>Message<textarea id="helpMessage" rows="3" required placeholder="Describe the help you need..."></textarea></label>
+          <button class="btn btn-dark" type="submit">Send help request →</button>
+        </form>
+        <div id="helpNotice" class="notice" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dealer Offline POS -->
+  <section class="section" id="dealer-app" hidden>
+    <div class="section-heading">
+      <div><div class="eyebrow">DEALER-ONLY WORKSPACE</div><h2>Dealer POS &amp;<br>WhatsApp orders.</h2></div>
+      <p>Process walk-in sales offline or online, print receipts, and sync automatically to your Sales Report ledger.</p>
+    </div>
+    <div class="dealer-app-panel">
+      <div class="dealer-app-toolbar">
+        <div><b id="dealerAppIdentity">Dealer POS Ready</b> · <small id="dealerNetworkStatus" class="muted">Online</small></div>
+      </div>
+      <div class="pos-grid">
+        <div class="pos-card">
+          <h3>Point of Sale</h3>
+          <label>Product<select id="posProduct"></select></label>
+          <div class="pos-inline">
+            <label>Quantity<input id="posQty" type="number" min="1" value="1"></label>
+            <button class="btn btn-outline" id="posAddItem" type="button">Add item</button>
+          </div>
+          <div id="posCart" class="pos-cart">No items in cart.</div>
+          <label>Customer name<input id="posCustomer" placeholder="Walk-in customer"></label>
+          <label>Payment method<select id="posPayment"><option>Cash</option><option>MTN Mobile Money</option><option>Airtel Money</option><option>Zamtel Kwacha</option><option>Bank Transfer</option></select></label>
+          <div class="pos-total"><span>Total</span><b id="posTotal">K0.00</b></div>
+          <button class="btn btn-primary" id="posCompleteSale" type="button" style="width:100%;">Complete Sale &amp; Print Receipt</button>
+        </div>
+        <div class="pos-card">
+          <h3>Recent POS Queue</h3>
+          <div id="dealerQueue" class="queue-list"><span class="muted">No queued sales yet.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#home"><span class="brand-mark">ZF</span><span><b>ZED FARMERS</b><small>STORE · ZAMBIA</small></span></a>
+  <div><a href="#health">Animal health</a><a href="#crops">Crop scanner</a><a href="#weather">Weather</a><a href="#market">Marketplace</a><a href="#reports-window">Reports</a></div>
+  <small>© <span id="year"></span> www.zedfarmersstore.com · Built for Zambian agriculture.</small>
+</footer>
+
+<!-- Auth Modal -->
+<div class="modal-backdrop" id="authModal" hidden>
+  <div class="modal">
+    <button class="modal-close" data-close="authModal" type="button">×</button>
+    <div class="eyebrow">ACCOUNT ACCESS</div>
+    <h2 id="authTitle">Welcome back</h2>
+    <form id="authForm" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+      <label id="authNameWrap" hidden>Full name<input id="authName" placeholder="Your full name"></label>
+      <label>Email address<input id="authEmail" type="email" required placeholder="you@example.com"></label>
+      <label>Password<input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters"></label>
+      <label id="roleWrap" hidden>Account type
+        <select id="authRole">
+          <option value="farmer">Farmer / Customer</option>
+          <option value="dealer">Agro-Dealer (Unlocks POS)</option>
+          <option value="vet">Veterinary Officer</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" id="authSubmit" type="submit">Log in</button>
+    </form>
+    <p class="switch-auth"><button type="button" id="switchAuthBtn">Create a new account</button></p>
+    <div id="authNotice" class="notice" hidden></div>
+  </div>
+</div>
+
+<!-- Quote / Order & Delivery Checkout Modal -->
+<div class="modal-backdrop" id="quoteModal" hidden>
+  <div class="modal">
+    <button class="modal-close" data-close="quoteModal" type="button">×</button>
+    <div class="eyebrow">ORDER &amp; DELIVERY CHECKOUT</div>
+    <h2>Complete your order</h2>
+    <div id="quoteItems" style="margin:12px 0;"></div>
+    <div class="form-grid" style="margin-bottom:10px;">
+      <label>Customer name<input id="checkoutCustomer" placeholder="Your full name"></label>
+      <label>Delivery / fulfillment option
+        <select id="checkoutDelivery">
+          <option value="0" data-label="Store Pickup (Free)">Store Pickup — Free (K0)</option>
+          <option value="50" data-label="Local Delivery">Local Motorbike / Van Delivery — K50</option>
+          <option value="150" data-label="Inter-District Courier">Inter-District Courier — K150</option>
+          <option value="200" data-label="On-Site Farm Service">On-Site Farm Service Visit — K200</option>
+        </select>
+      </label>
+      <label>Delivery address / village<input id="checkoutAddress" placeholder="e.g. Mumbwa town, plot / village"></label>
+      <label>Payment method
+        <select id="checkoutPayment">
+          <option value="MTN Mobile Money">MTN Mobile Money (*115#)</option>
+          <option value="Airtel Money">Airtel Money (*115#)</option>
+          <option value="Zamtel Kwacha">Zamtel Kwacha (*115#)</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Card (Visa / Mastercard)">Card (Visa / Mastercard)</option>
+          <option value="Cash on Collection">Cash on Collection</option>
+        </select>
+      </label>
+      <label>Payer phone / account<input id="checkoutPhone" placeholder="+260 97 / 96 / 95..."></label>
+      <label>Transaction ref (optional)<input id="checkoutRef" placeholder="e.g. MP261221.1234"></label>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#eef3ef;border-radius:10px;margin-bottom:12px;">
+      <span>Estimated Total (incl. Delivery)</span>
+      <b id="checkoutGrandTotal" style="color:var(--forest-dark);font-size:16px;">K0.00</b>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="sendQuoteBtn" type="button">Complete order &amp; get receipt</button>
+      <button class="btn btn-outline" id="printInvoiceBtn" type="button">Print preview</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Stock Updater Modal -->
+<div class="modal-backdrop" id="adminStockModal" hidden>
+  <div class="modal">
+    <button class="modal-close" data-close="adminStockModal" type="button">×</button>
+    <div class="eyebrow">ADMIN STOCK UPDATER</div>
+    <h2>Add / Update Store Stock</h2>
+    <form id="stockForm" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+      <label>Product name<input id="stockName" required placeholder="e.g. Oxytetracycline 100ml"></label>
+      <label>Category
+        <select id="stockCategory">
+          <option>Animal health</option><option>Animal feed</option><option>Farm inputs</option>
+          <option>Seeds &amp; crop care</option><option>Farm equipment</option><option>Heavy machinery</option>
+        </select>
+      </label>
+      <div class="form-grid">
+        <label>Price (ZMW)<input id="stockPrice" type="number" min="1" step="0.01" required></label>
+        <label>Stock qty<input id="stockQty" type="number" min="0" value="10" required></label>
+      </div>
+      <label>District<input id="stockDistrict" value="Mumbwa"></label>
+      <button class="btn btn-primary" type="submit">Publish Product</button>
+    </form>
+  </div>
+</div>
+
+<!-- Professional Printable Receipt Modal -->
+<div class="modal-backdrop" id="receiptModal" hidden>
+  <div class="modal" style="max-width:440px;">
+    <button class="modal-close" data-close="receiptModal" type="button">×</button>
+    <div id="receiptPrintArea" style="font-size:13px;display:flex;flex-direction:column;gap:10px;">
+      <div style="text-align:center;border-bottom:2px dashed var(--border);padding-bottom:10px;">
+        <b style="font-size:16px;color:var(--forest-dark);">ZED FARMERS STORE</b><br>
+        <small class="muted">www.zedfarmersstore.com · Zambia</small><br>
+        <small class="muted" id="rcptChannel">ONLINE ORDER RECEIPT</small>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;">
+        <div><b>Receipt #:</b> <span id="rcptId">-</span></div>
+        <div style="text-align:right;"><b>Date:</b> <span id="rcptDate">-</span></div>
+        <div><b>Customer:</b> <span id="rcptCustomer">-</span></div>
+        <div style="text-align:right;"><b>Method:</b> <span id="rcptMethod">-</span></div>
+        <div><b>Delivery:</b> <span id="rcptDelivery">Store Pickup</span></div>
+        <div style="text-align:right;"><b>Fee:</b> <span id="rcptDeliveryFee">K0.00</span></div>
+        <div style="grid-column:1/-1;"><b>Ref:</b> <span id="rcptRef">-</span></div>
+      </div>
+      <div id="rcptItems" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:8px 0;"></div>
+      <div style="display:flex;justify-content:space-between;"><span>Subtotal (Excl. VAT)</span><span id="rcptSub">K0.00</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>Zambia VAT (16%)</span><span id="rcptVat">K0.00</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;color:var(--forest-dark);"><span>TOTAL PAID</span><span id="rcptTotal">K0.00</span></div>
+    </div>
+    <button class="btn btn-primary" type="button" onclick="window.print()" style="width:100%;margin-top:14px;">🖨 Print Receipt</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const store = {
+    get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  $('year').textContent = new Date().getFullYear();
+  $('menuBtn').addEventListener('click', () => $('mainNav').classList.toggle('open'));
+
+  const openModal = id => { if ($(id)) $(id).hidden = false; };
+  const closeModal = id => { if ($(id)) $(id).hidden = true; };
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+
+  // Initial Data
+  let products = store.get('zfs_products', [
+    { id: 'p1', name: 'Dairy Cattle Meal 50kg', cat: 'Animal feed', price: 420, qty: 35, district: 'Mumbwa', icon: '🐄' },
+    { id: 'p2', name: 'Oxytetracycline 100ml', cat: 'Animal health', price: 185, qty: 24, district: 'Mumbwa', icon: '💉' },
+    { id: 'p3', name: 'Newcastle Vaccine (1000d)', cat: 'Animal health', price: 95, qty: 40, district: 'Lusaka', icon: '🐓' },
+    { id: 'p4', name: 'Hybrid Maize Seed 10kg', cat: 'Seeds & crop care', price: 540, qty: 50, district: 'Kabwe', icon: '🌽' },
+    { id: 'p5', name: 'Knapsack Sprayer 16L', cat: 'Farm equipment', price: 480, qty: 18, district: 'Mumbwa', icon: '🎒' },
+    { id: 'p6', name: 'Compound D Fertilizer 50kg', cat: 'Farm inputs', price: 690, qty: 60, district: 'Choma', icon: '🌱' }
+  ]);
+  let agrochems = [
+    { name: 'Glyphosate 360 SL 1L', type: 'Herbicide', price: 165, qty: 40, promo: 'SAVE 10%', icon: '🧪' },
+    { name: 'Mancozeb 80 WP 1kg', type: 'Fungicide', price: 145, qty: 28, promo: 'HOT DEAL', icon: '🌿' },
+    { name: 'Cypermethrin Dip 1L', type: 'Acaricide / Dip', price: 290, qty: 19, promo: 'POPULAR', icon: '🐄' },
+    { name: 'Fall Armyworm Control 250ml', type: 'Insecticide', price: 210, qty: 33, promo: 'NEW STOCK', icon: '🛡️' },
+    { name: 'Walk-Behind Two-Wheel Tractor 12HP', type: 'Heavy Machinery', price: 24500, qty: 4, promo: 'EQUIPMENT SALE', icon: '🚜' },
+    { name: 'Petrol Maize Sheller (Electric/PTO)', type: 'Heavy Machinery', price: 14800, qty: 6, promo: 'READY STOCK', icon: '🌽' },
+    { name: 'Solar Submersible Water Pump Kit', type: 'Irrigation & Pumps', price: 6900, qty: 9, promo: 'SOLAR DEAL', icon: '💧' },
+    { name: 'Heavy-Duty Boom Sprayer 200L', type: 'Farm Equipment', price: 11200, qty: 5, promo: 'BULK SAVER', icon: '💦' }
+  ];
+  let farmers = [
+    { name: 'Mwansa Banda', province: 'Central', district: 'Mumbwa', focus: 'Maize, Soybeans & Goats' },
+    { name: 'Chipo Mulenga', province: 'Copperbelt', district: 'Kitwe', focus: 'Broilers & Horticulture' },
+    { name: 'Lombe Phiri', province: 'Southern', district: 'Choma', focus: 'Dairy Cattle & Groundnuts' }
+  ];
+  let cart = store.get('zfs_cart', []);
+  let ledger = store.get('zfs_ledger', [
+    { id: 'POS-1042', channel: 'POS', party: 'Walk-in Farmer', desc: 'Oxytetracycline 100ml × 2', method: 'MTN Mobile Money', ref: 'MTN-8821', amount: 370, date: '20/12/2026' },
+    { id: 'ONL-2011', channel: 'Online', party: 'Mwansa Banda', desc: 'Dairy Cattle Meal 50kg + Local Delivery', method: 'Airtel Money', ref: 'AIR-4410', amount: 470, date: '21/12/2026', delivery: 'Local Delivery (Mumbwa)', deliveryFee: 50 },
+    { id: 'EXP-301', channel: 'Expense', party: 'Transport & Fuel', desc: 'Delivery motorbike fuel', method: 'Cash', ref: 'ADM-301', amount: 120, date: '21/12/2026' }
+  ]);
+  let posCart = [];
+  let dealerQueue = store.get('zfs_queue', []);
+  let currentUser = store.get('zfs_user', null);
+  let authMode = 'login';
+
+  // Auth UI
+  function updateAuthUI() {
+    if (currentUser) {
+      $('loginBtn').textContent = currentUser.name;
+      $('registerBtn').textContent = 'Log out';
+      $('dealerAppNav').hidden = currentUser.role !== 'dealer';
+      $('dealer-app').hidden = currentUser.role !== 'dealer';
+      if (currentUser.role === 'dealer') $('dealerAppIdentity').textContent = `${currentUser.name} (Agro-Dealer)`;
+    } else {
+      $('loginBtn').textContent = 'Log in';
+      $('registerBtn').textContent = 'Join free';
+      $('dealerAppNav').hidden = true;
+      $('dealer-app').hidden = true;
+    }
+  }
+  $('loginBtn').addEventListener('click', () => {
+    if (currentUser) return;
+    authMode = 'login';
+    $('authTitle').textContent = 'Welcome back';
+    $('authNameWrap').hidden = true;
+    $('roleWrap').hidden = true;
+    $('authSubmit').textContent = 'Log in';
+    $('switchAuthBtn').textContent = 'Create a new account';
+    openModal('authModal');
+  });
+  $('registerBtn').addEventListener('click', () => {
+    if (currentUser) {
+      currentUser = null; store.set('zfs_user', null); updateAuthUI(); return;
+    }
+    authMode = 'register';
+    $('authTitle').textContent = 'Create account';
+    $('authNameWrap').hidden = false;
+    $('roleWrap').hidden = false;
+    $('authSubmit').textContent = 'Join free';
+    $('switchAuthBtn').textContent = 'Already have an account? Log in';
+    openModal('authModal');
+  });
+  $('switchAuthBtn').addEventListener('click', () => {
+    authMode = authMode === 'login' ? 'register' : 'login';
+    $('authTitle').textContent = authMode === 'login' ? 'Welcome back' : 'Create account';
+    $('authNameWrap').hidden = authMode === 'login';
+    $('roleWrap').hidden = authMode === 'login';
+    $('authSubmit').textContent = authMode === 'login' ? 'Log in' : 'Join free';
+  });
+  $('authForm').addEventListener('submit', e => {
+    e.preventDefault();
+    currentUser = {
+      name: $('authName').value.trim() || $('authEmail').value.split('@')[0],
+      email: $('authEmail').value.trim(),
+      role: authMode === 'register' ? $('authRole').value : 'dealer'
+    };
+    store.set('zfs_user', currentUser);
+    updateAuthUI();
+    closeModal('authModal');
+  });
+
+  // Image Previews & Scanners
+  const bindUpload = (btnId, inputId, previewId, contentId) => {
+    $(btnId).addEventListener('click', e => { e.stopPropagation(); $(inputId).click(); });
+    $(inputId).addEventListener('change', () => {
+      const f = $(inputId).files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        $(previewId).src = r.result;
+        $(previewId).hidden = false;
+        $(contentId).hidden = true;
+      };
+      r.readAsDataURL(f);
+    });
+  };
+  bindUpload('chooseImage', 'animalImage', 'imagePreview', 'uploadContent');
+  bindUpload('chooseCropImage', 'cropImage', 'cropImagePreview', 'cropUploadContent');
+
+  $('analyseBtn').addEventListener('click', () => {
+    const animal = $('animalType').value || 'Livestock';
+    const loc = $('farmLocation').value || 'Mumbwa';
+    const sym = $('symptoms').value || 'general discomfort';
+    $('reportStatus').textContent = 'ANALYSIS COMPLETE';
+    $('resultEmpty').hidden = true;
+    $('resultContent').hidden = false;
+    $('resultContent').innerHTML = `
+      <h3>${animal} Health Guidance (${loc})</h3>
+      <p class="muted">Observed: <b>${sym}</b></p>
+      <ul style="padding-left:18px;font-size:13px;">
+        <li>Isolate the affected ${animal.toLowerCase()} from the healthy herd immediately.</li>
+        <li>Provide clean drinking water and electrolytes while monitoring appetite and temperature.</li>
+        <li>Possible Zambian causes to review with a vet: Tick-borne infection, bacterial respiratory illness, or internal parasites.</li>
+        <li>Contact your District Veterinary Officer in ${loc} before administering antibiotics.</li>
+      </ul>`;
+  });
+
+  $('analyseCropBtn').addEventListener('click', () => {
+    const crop = $('cropType').value || 'Crop';
+    const loc = $('cropLocation').value || 'Mumbwa';
+    const sym = $('cropSymptoms').value || 'leaf stress';
+    $('cropReportStatus').textContent = 'ANALYSIS COMPLETE';
+    $('cropResultEmpty').hidden = true;
+    $('cropResultContent').hidden = false;
+    $('cropResultContent').innerHTML = `
+      <h3>${crop} Health Guidance (${loc})</h3>
+      <p class="muted">Observed: <b>${sym}</b></p>
+      <ul style="padding-left:18px;font-size:13px;">
+        <li>Inspect undersides of leaves for pests such as Fall Armyworm, aphids, or red spider mites.</li>
+        <li>Remove heavily affected leaves early to slow fungal spread.</li>
+        <li>Avoid spraying in strong midday sun; follow PPE and pre-harvest interval labels.</li>
+      </ul>`;
+  });
+
+  $('findCropDealersBtn').addEventListener('click', () => {
+    const loc = $('cropLocation').value || 'Mumbwa';
+    $('cropDealerResults').innerHTML = `
+      <div class="notice">Showing agro-input shops near <b>${loc}</b> stocking fungicides, insecticides, and fertilizers:</div>
+      <div class="product-card"><b>Zed Agro Inputs — ${loc}</b><span class="muted">Stocking Mancozeb, Cypermethrin, Hybrid Seeds · Call: +260 97 000 1122</span></div>`;
+  });
+
+  // Weather & Planting Focus
+  const WEATHER_DATA = {
+    Mumbwa: { temp: '27°C', rain: '65%', humidity: '74%', wind: '12 km/h', advice: 'Good planting moisture for Maize, Soybeans, and Groundnuts. Apply basal Compound D early morning and scout for Fall Armyworm.' },
+    Lusaka: { temp: '28°C', rain: '50%', humidity: '68%', wind: '14 km/h', advice: 'Moderate showers expected. Ideal window for top-dressing and irrigated horticulture.' },
+    Kabwe: { temp: '26°C', rain: '60%', humidity: '72%', wind: '11 km/h', advice: 'Consistent rain belt. Ensure proper drainage in vegetable beds and maintain tick dipping schedules.' },
+    Choma: { temp: '29°C', rain: '40%', humidity: '60%', wind: '16 km/h', advice: 'Prioritize drought-tolerant sorghum/cowpeas and mulch young seedlings to conserve soil moisture.' },
+    Kitwe: { temp: '25°C', rain: '80%', humidity: '82%', wind: '10 km/h', advice: 'High humidity increases fungal risk in tomatoes and potatoes—monitor for late blight.' },
+    Chipata: { temp: '27°C', rain: '70%', humidity: '76%', wind: '13 km/h', advice: 'Favorable planting conditions for groundnuts, cotton, and early maize.' },
+    Kasama: { temp: '24°C', rain: '85%', humidity: '84%', wind: '9 km/h', advice: 'Heavy seasonal rains. Focus on raised ridges and avoid spraying before afternoon storms.' }
+  };
+  function renderWeather() {
+    const d = $('weatherDistrict').value;
+    const w = WEATHER_DATA[d] || WEATHER_DATA.Mumbwa;
+    $('weatherTitle').textContent = `${d} District Outlook`;
+    $('weatherCurrent').innerHTML = `
+      <div><b>Temp</b><span>${w.temp}</span></div>
+      <div><b>Rain</b><span>${w.rain}</span></div>
+      <div><b>Humidity</b><span>${w.humidity}</span></div>
+      <div><b>Wind</b><span>${w.wind}</span></div>`;
+    const days = ['Today', 'Tue', 'Wed', 'Thu', 'Fri'];
+    const icons = ['🌦', '🌧', '⛅', '🌦', '☀️'];
+    $('weatherForecast').innerHTML = days.map((dy, i) => `
+      <div class="weather-day"><b>${dy}</b><div class="w-icon">${icons[i]}</div><span>${25 + (i % 3)}°C / ${17 + (i % 2)}°C</span></div>
+    `).join('');
+    $('weatherAdvice').textContent = `Planting & Crop Focus (${d}): ${w.advice}`;
+  }
+  $('weatherDistrict').addEventListener('change', renderWeather);
+
+  // Marketplace
+  function renderProducts() {
+    const q = $('productSearch').value.toLowerCase();
+    const cat = $('categoryFilter').value;
+    const list = products.filter(p => (cat === 'all' || p.cat === cat) && (p.name.toLowerCase().includes(q) || p.district.toLowerCase().includes(q)));
+    $('productGrid').innerHTML = list.map(p => `
+      <div class="product-card">
+        <div class="p-img">${p.icon || '🌾'}</div>
+        <span class="badge">${p.cat}</span>
+        <b>${p.name}</b>
+        <span class="muted">${p.district} · Stock: ${p.qty}</span>
+        <div class="price-tag">K${Number(p.price).toFixed(2)}</div>
+        <button class="btn btn-primary" type="button" data-add="${p.id}">+ Add to Order</button>
+      </div>
+    `).join('') || '<p class="muted">No products match your search.</p>';
+
+    $('productGrid').querySelectorAll('[data-add]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = products.find(x => x.id === btn.dataset.add);
+        if (p) { cart.push(p); store.set('zfs_cart', cart); $('cartCount').textContent = cart.length; }
+      });
+    });
+    $('posProduct').innerHTML = products.map(p => `<option value="${p.id}">${p.name} — K${p.price}</option>`).join('');
+  }
+  $('productSearch').addEventListener('input', renderProducts);
+  $('categoryFilter').addEventListener('change', renderProducts);
+
+  // Agrochem & Equipment Marketing Store
+  function renderAgrochem() {
+    const f = $('agrochemFilter').value;
+    const list = agrochems.filter(a => f === 'all' || a.type === f);
+    $('agrochemGrid').innerHTML = list.map((a, idx) => `
+      <div class="product-card">
+        <div class="p-img">${a.icon || '🧪'}</div>
+        <span class="badge badge-promo">${a.promo}</span>
+        <b>${a.name}</b>
+        <span class="muted">${a.type} · Stock: ${a.qty}</span>
+        <div class="price-tag">K${a.price.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
+        <button class="btn btn-primary" type="button" data-add-deal="${idx}">+ Add to Order</button>
+      </div>
+    `).join('');
+
+    $('agrochemGrid').querySelectorAll('[data-add-deal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = list[Number(btn.dataset.addDeal)];
+        if (item) {
+          cart.push({ id: 'deal-' + Date.now(), name: item.name, price: item.price });
+          store.set('zfs_cart', cart);
+          $('cartCount').textContent = cart.length;
+        }
+      });
+    });
+  }
+  $('agrochemFilter').addEventListener('change', renderAgrochem);
+  $('openAdminStockBtn').addEventListener('click', () => openModal('adminStockModal'));
+  $('stockBtn').addEventListener('click', () => openModal('adminStockModal'));
+  $('dealerJoinBtn').addEventListener('click', () => $('registerBtn').click());
+
+  $('stockForm').addEventListener('submit', e => {
+    e.preventDefault();
+    products.unshift({
+      id: 'p' + Date.now(),
+      name: $('stockName').value.trim(),
+      cat: $('stockCategory').value,
+      price: Number($('stockPrice').value),
+      qty: Number($('stockQty').value),
+      district: $('stockDistrict').value.trim() || 'Mumbwa',
+      icon: '📦'
+    });
+    store.set('zfs_products', products);
+    renderProducts();
+    closeModal('adminStockModal');
+    e.target.reset();
+  });
+
+  // Project Assistant
+  $('generateProjectBtn').addEventListener('click', () => {
+    const type = $('projType').value;
+    const scale = Math.max(1, Number($('projScale').value) || 1);
+    const loc = $('projLocation').value.trim() || 'Mumbwa';
+    const estMap = { broilers: 68 * scale, maize: 8500 * scale, goats: 1200 * scale, pigs: 1800 * scale, tomatoes: 4500 * scale };
+    const total = estMap[type] || 5000;
+    $('projectOutput').innerHTML = `
+      <span class="step-label">PROJECT ROADMAP · ${loc.toUpperCase()}</span>
+      <h3>${type.toUpperCase()} Plan (Scale: ${scale})</h3>
+      <p><b>Indicative Startup Estimate:</b> K${total.toLocaleString()}</p>
+      <ul style="padding-left:18px;font-size:13px;">
+        <li>Week 1: Site prep, biosecurity, housing/land preparation.</li>
+        <li>Week 2: Procure certified inputs, vaccines/seeds from nearby dealers in ${loc}.</li>
+        <li>Ongoing: Daily monitoring, water management, and logbook expense tracking.</li>
+      </ul>`;
+  });
+
+  // Farmers Network
+  function renderFarmers() {
+    const q = $('farmerSearch').value.toLowerCase();
+    const prov = $('farmerProvince').value;
+    const list = farmers.filter(f => (!prov || f.province === prov) && (`${f.name} ${f.district} ${f.focus}`).toLowerCase().includes(q));
+    $('farmerResults').innerHTML = list.map(f => `
+      <div class="farmer-card"><b>${f.name}</b><span class="muted">${f.district}, ${f.province} Province</span><span class="badge">${f.focus}</span></div>
+    `).join('') || '<p class="muted">No matching farmers found.</p>';
+  }
+  $('searchFarmersBtn').addEventListener('click', renderFarmers);
+
+  // Vet & Help
+  $('findVetBtn').addEventListener('click', () => {
+    $('vetResults').innerHTML = `
+      <div class="product-card"><b>District Veterinary Office — Mumbwa</b><span class="muted">Livestock disease control &amp; vaccinations · +260 97 111 2233</span></div>
+      <div class="product-card"><b>Dr. K. Mwale (Camp Vet)</b><span class="muted">Cattle, Goats &amp; Poultry · WhatsApp: +260 96 444 5566</span></div>`;
+  });
+  $('helpForm').addEventListener('submit', e => {
+    e.preventDefault();
+    $('helpNotice').textContent = 'Help request received! A specialist will contact you shortly.';
+    $('helpNotice').hidden = false;
+    e.target.reset();
+  });
+
+  // Quote, Delivery & Multi-Payment Checkout
+  function updateCheckoutTotal() {
+    const sub = cart.reduce((s, x) => s + Number(x.price), 0);
+    const fee = Number($('checkoutDelivery')?.value || 0);
+    if ($('checkoutGrandTotal')) $('checkoutGrandTotal').textContent = 'K' + (sub + fee).toFixed(2);
+  }
+  $('checkoutDelivery').addEventListener('change', updateCheckoutTotal);
+  $('quoteBtn').addEventListener('click', () => {
+    $('quoteItems').innerHTML = cart.length
+      ? cart.map(c => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);"><span>${c.name}</span><b>K${Number(c.price).toFixed(2)}</b></div>`).join('')
+      : '<p class="muted">Your order list is empty.</p>';
+    updateCheckoutTotal();
+    openModal('quoteModal');
+  });
+  $('printInvoiceBtn').addEventListener('click', () => window.print());
+  $('sendQuoteBtn').addEventListener('click', () => {
+    if (!cart.length) return;
+    const sub = cart.reduce((s, x) => s + Number(x.price), 0);
+    const sel = $('checkoutDelivery');
+    const delFee = Number(sel.value || 0);
+    const delLabel = sel.options[sel.selectedIndex]?.dataset?.label || 'Store Pickup';
+    const delAddr = $('checkoutAddress').value.trim();
+    const deliveryText = delAddr ? `${delLabel} (${delAddr})` : delLabel;
+    const total = sub + delFee;
+    const itemsText = cart.map(c => c.name).join(', ') + (delFee > 0 ? ` + ${delLabel}` : '');
+    const customer = $('checkoutCustomer').value.trim() || (currentUser ? currentUser.name : 'Online Customer');
+    const method = $('checkoutPayment').value;
+    const ref = $('checkoutRef').value.trim() || ('TXN-' + Date.now().toString().slice(-6));
+    const orderId = 'ONL-' + Date.now().toString().slice(-5);
+    const date = new Date().toLocaleDateString();
+
+    ledger.unshift({ id: orderId, channel: 'Online', party: customer, desc: itemsText, method, ref, amount: total, date, delivery: deliveryText, deliveryFee: delFee });
+    store.set('zfs_ledger', ledger);
+    renderReports();
+    cart = []; store.set('zfs_cart', cart); $('cartCount').textContent = '0';
+    closeModal('quoteModal');
+    showReceipt({ id: orderId, channel: 'ONLINE ORDER RECEIPT', date, customer, method, ref, desc: itemsText, amount: total, delivery: deliveryText, deliveryFee: delFee });
+  });
+
+  // Receipts & Reports
+  function showReceipt(tx) {
+    const amt = Number(tx.amount) || 0;
+    const sub = amt / 1.16;
+    const vat = amt - sub;
+    $('rcptChannel').textContent = tx.channel || 'TRANSACTION RECEIPT';
+    $('rcptId').textContent = tx.id;
+    $('rcptDate').textContent = tx.date;
+    $('rcptCustomer').textContent = tx.customer || tx.party;
+    $('rcptMethod').textContent = tx.method;
+    $('rcptDelivery').textContent = tx.delivery || 'Store Pickup';
+    $('rcptDeliveryFee').textContent = 'K' + Number(tx.deliveryFee || 0).toFixed(2);
+    $('rcptRef').textContent = tx.ref || '-';
+    $('rcptItems').innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;"><span>${tx.desc}</span><b>K${amt.toFixed(2)}</b></div>`;
+    $('rcptSub').textContent = 'K' + sub.toFixed(2);
+    $('rcptVat').textContent = 'K' + vat.toFixed(2);
+    $('rcptTotal').textContent = 'K' + amt.toFixed(2);
+    openModal('receiptModal');
+  }
+
+  function renderReports() {
+    const ch = $('rptFilterChannel').value;
+    const posTot = ledger.filter(x => x.channel === 'POS').reduce((s, x) => s + Number(x.amount), 0);
+    const onlTot = ledger.filter(x => x.channel === 'Online').reduce((s, x) => s + Number(x.amount), 0);
+    const expTot = ledger.filter(x => x.channel === 'Expense').reduce((s, x) => s + Number(x.amount), 0);
+    const net = (posTot + onlTot) - expTot;
+
+    if ($('rptPosTotal')) $('rptPosTotal').textContent = 'K' + posTot.toFixed(2);
+    if ($('rptOnlineTotal')) $('rptOnlineTotal').textContent = 'K' + onlTot.toFixed(2);
+    if ($('rptExpenseTotal')) $('rptExpenseTotal').textContent = 'K' + expTot.toFixed(2);
+    if ($('rptNetTotal')) $('rptNetTotal').textContent = 'K' + net.toFixed(2);
+
+    const rows = ledger.filter(x => ch === 'all' || x.channel === ch);
+    if (!$('rptTableBody')) return;
+    $('rptTableBody').innerHTML = rows.length ? rows.map(r => `
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 8px;font-weight:700;">${r.id}</td>
+        <td style="padding:10px 8px;"><span class="ai-pill" style="font-size:10px;padding:3px 8px;${r.channel === 'Expense' ? 'background:#fee2e2;color:#991b1b;' : ''}">${r.channel}</span></td>
+        <td style="padding:10px 8px;"><b>${r.party}</b><br><small class="muted">${r.desc}</small></td>
+        <td style="padding:10px 8px;">${r.method}</td>
+        <td style="padding:10px 8px;text-align:right;font-weight:800;color:${r.channel === 'Expense' ? 'var(--danger)' : 'var(--forest-dark)'};">${r.channel === 'Expense' ? '-' : ''}K${Number(r.amount).toFixed(2)}</td>
+        <td style="padding:10px 8px;text-align:right;">
+          ${r.channel !== 'Expense' ? `<button class="btn btn-light" type="button" style="padding:4px 10px;font-size:11px;" data-rcpt="${r.id}">Receipt</button>` : '<small class="muted">—</small>'}
+        </td>
+      </tr>
+    `).join('') : '<tr><td colspan="6" style="padding:14px;" class="muted">No records found.</td></tr>';
+
+    $('rptTableBody').querySelectorAll('[data-rcpt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tx = ledger.find(x => x.id === btn.dataset.rcpt);
+        if (tx) showReceipt({ ...tx, channel: tx.channel.toUpperCase() + ' SALES RECEIPT', customer: tx.party });
+      });
+    });
+  }
+  $('rptFilterChannel').addEventListener('change', renderReports);
+  $('printReportBtn').addEventListener('click', () => window.print());
+  $('adminExpenseForm').addEventListener('submit', e => {
+    e.preventDefault();
+    ledger.unshift({
+      id: 'EXP-' + Date.now().toString().slice(-4),
+      channel: 'Expense',
+      party: $('expCategory').value,
+      desc: $('expDesc').value.trim(),
+      method: $('expMethod').value,
+      ref: 'ADM-' + Date.now().toString().slice(-4),
+      amount: Number($('expAmount').value) || 0,
+      date: new Date().toLocaleDateString()
+    });
+    store.set('zfs_ledger', ledger);
+    renderReports();
+    $('expNotice').textContent = 'Admin expense recorded and deducted from Net Profit.';
+    $('expNotice').hidden = false;
+    e.target.reset();
+  });
+
+  // Dealer POS
+  function renderPosCart() {
+    $('posCart').innerHTML = posCart.length
+      ? posCart.map(c => `<div style="display:flex;justify-content:space-between;padding:4px 0;"><span>${c.name} × ${c.qty}</span><b>K${(c.price * c.qty).toFixed(2)}</b></div>`).join('')
+      : 'No items in cart.';
+    $('posTotal').textContent = 'K' + posCart.reduce((s, c) => s + c.price * c.qty, 0).toFixed(2);
+  }
+  $('posAddItem').addEventListener('click', () => {
+    const p = products.find(x => x.id === $('posProduct').value);
+    if (!p) return;
+    posCart.push({ ...p, qty: Math.max(1, Number($('posQty').value) || 1) });
+    renderPosCart();
+  });
+  $('posCompleteSale').addEventListener('click', () => {
+    if (!posCart.length) return;
+    const total = posCart.reduce((s, c) => s + c.price * c.qty, 0);
+    const customer = $('posCustomer').value.trim() || 'Walk-in';
+    const method = $('posPayment').value;
+    const desc = posCart.map(c => `${c.name} × ${c.qty}`).join(', ');
+    const id = 'POS-' + Date.now().toString().slice(-4);
+    const date = new Date().toLocaleDateString();
+
+    dealerQueue.unshift({ id, customer, total, time: new Date().toLocaleTimeString() });
+    store.set('zfs_queue', dealerQueue);
+    ledger.unshift({ id, channel: 'POS', party: customer, desc, method, ref: id, amount: total, date });
+    store.set('zfs_ledger', ledger);
+    posCart = []; renderPosCart(); renderQueue(); renderReports();
+    showReceipt({ id, channel: 'POS SALES RECEIPT', date, customer, method, ref: id, desc, amount: total });
+  });
+  function renderQueue() {
+    $('dealerQueue').innerHTML = dealerQueue.length
+      ? dealerQueue.map(q => `<div style="padding:4px 0;border-bottom:1px solid var(--border);"><b>${q.id}</b> · ${q.customer} — <b>K${q.total.toFixed(2)}</b> <small class="muted">(${q.time})</small></div>`).join('')
+      : '<span class="muted">No queued sales yet.</span>';
+  }
+
+  // Init
+  $('cartCount').textContent = cart.length;
+  renderWeather();
+  renderProducts();
+  renderAgrochem();
+  renderFarmers();
+  renderReports();
+  renderQueue();
+  updateAuthUI();
+})();
+</script>
+</body>
+</html>
